@@ -1,0 +1,1020 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: TC003.spec.ts >> TC003: Verify edit employee functionality
+- Location: tests\TC003.spec.ts:4:1
+
+# Error details
+
+```
+Error: locator.check: Error: strict mode violation: locator('//input[@name=\'chkLocID[]\']') resolved to 50 elements:
+    1) <input value="13684" type="checkbox" class="checkbox" name="chkLocID[]" onclick="unCheckMain();"/> aka getByRole('row', { name: '13684 suresh Ameerpet - - - -' }).getByRole('checkbox')
+    2) <input value="13685" type="checkbox" class="checkbox" name="chkLocID[]" onclick="unCheckMain();"/> aka getByRole('row', { name: '13685 Kiran Gadag - - - -' }).getByRole('checkbox')
+    3) <input value="13692" type="checkbox" class="checkbox" name="chkLocID[]" onclick="unCheckMain();"/> aka getByRole('row', { name: '13692 Kiran Gadag - - - -' }).getByRole('checkbox')
+    4) <input value="13693" type="checkbox" class="checkbox" name="chkLocID[]" onclick="unCheckMain();"/> aka getByRole('row', { name: '13693 Kiran Gadag - - - -' }).getByRole('checkbox')
+    5) <input value="13694" type="checkbox" class="checkbox" name="chkLocID[]" onclick="unCheckMain();"/> aka getByRole('row', { name: '13694 Kiran Gadag - - - -' }).getByRole('checkbox')
+    6) <input value="13695" type="checkbox" class="checkbox" name="chkLocID[]" onclick="unCheckMain();"/> aka getByRole('row', { name: '13695 Kiran Gadag - - - -' }).locator('input[name="chkLocID[]"]')
+    7) <input value="13696" type="checkbox" class="checkbox" name="chkLocID[]" onclick="unCheckMain();"/> aka locator('tr:nth-child(7) > td > .checkbox')
+    8) <input value="13697" type="checkbox" class="checkbox" name="chkLocID[]" onclick="unCheckMain();"/> aka locator('tr:nth-child(8) > td > .checkbox')
+    9) <input value="13698" type="checkbox" class="checkbox" name="chkLocID[]" onclick="unCheckMain();"/> aka locator('tr:nth-child(9) > td > .checkbox')
+    10) <input value="13699" type="checkbox" class="checkbox" name="chkLocID[]" onclick="unCheckMain();"/> aka locator('tr:nth-child(10) > td > .checkbox')
+    ...
+
+Call log:
+  - waiting for locator('//iframe[@id=\'rightMenu\']').contentFrame().locator('//input[@name=\'chkLocID[]\']')
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f5e1]:
+  - list [ref=f5e5]:
+    - listitem [ref=f5e6]: Welcome sureshit
+    - listitem [ref=f5e7]:
+      - link "Change Password" [ref=f5e8] [cursor=pointer]:
+        - /url: ./lib/controllers/CentralController.php?mtcode=CPW&capturemode=updatemode&id=USR012
+    - listitem [ref=f5e9]:
+      - link "Logout" [ref=f5e10] [cursor=pointer]:
+        - /url: ./index.php?ACT=logout
+  - generic [ref=f5e11]:
+    - list:
+      - listitem [ref=f5e12] [cursor=pointer]:
+        - link "Admin" [ref=f5e13]:
+          - /url: ./index.php?menu_no_top=eim
+        - list [ref=f5e15]:
+          - listitem [ref=f5e16]:
+            - link "Company Info" [ref=f5e17]:
+              - /url: "#"
+            - list [ref=f5e19]:
+              - listitem [ref=f5e20]:
+                - link "General" [ref=f5e21]:
+                  - /url: index.php?uniqcode=GEN&menu_no_top=eim
+              - listitem [ref=f5e23]:
+                - link "Locations" [ref=f5e24]:
+                  - /url: index.php?uniqcode=LOC&menu_no_top=eim
+              - listitem [ref=f5e26]:
+                - link "Company Structure" [ref=f5e27]:
+                  - /url: index.php?uniqcode=CST&menu_no_top=eim
+              - listitem [ref=f5e29]:
+                - link "Company Property" [ref=f5e30]:
+                  - /url: index.php?uniqcode=TCP&menu_no_top=eim&pageNo=1
+          - listitem [ref=f5e32]:
+            - link "Job" [ref=f5e33]:
+              - /url: "#"
+            - list [ref=f5e35]:
+              - listitem [ref=f5e36]:
+                - link "Job Titles" [ref=f5e37]:
+                  - /url: index.php?uniqcode=JOB&menu_no_top=eim
+              - listitem [ref=f5e39]:
+                - link "Job Specifications" [ref=f5e40]:
+                  - /url: index.php?uniqcode=SPC&menu_no_top=eim
+              - listitem [ref=f5e42]:
+                - link "Pay Grades" [ref=f5e43]:
+                  - /url: index.php?uniqcode=SGR&menu_no_top=eim
+              - listitem [ref=f5e45]:
+                - link "Employment Status" [ref=f5e46]:
+                  - /url: index.php?uniqcode=EST&menu_no_top=eim
+              - listitem [ref=f5e48]:
+                - link "EEO Job Categories" [ref=f5e49]:
+                  - /url: index.php?uniqcode=EEC&menu_no_top=eim
+          - listitem [ref=f5e51]:
+            - link "Qualification" [ref=f5e52]:
+              - /url: "#"
+            - list [ref=f5e54]:
+              - listitem [ref=f5e55]:
+                - link "Education" [ref=f5e56]:
+                  - /url: index.php?uniqcode=EDU&menu_no_top=eim
+              - listitem [ref=f5e58]:
+                - link "Licenses" [ref=f5e59]:
+                  - /url: index.php?uniqcode=LIC&menu_no_top=eim
+          - listitem [ref=f5e61]:
+            - link "Skills" [ref=f5e62]:
+              - /url: "#"
+            - list [ref=f5e64]:
+              - listitem [ref=f5e65]:
+                - link "Skills" [ref=f5e66]:
+                  - /url: index.php?uniqcode=SKI&menu_no_top=eim
+              - listitem [ref=f5e68]:
+                - link "Languages" [ref=f5e69]:
+                  - /url: index.php?uniqcode=LAN&menu_no_top=eim
+          - listitem [ref=f5e71]:
+            - link "Memberships" [ref=f5e72]:
+              - /url: "#"
+            - list [ref=f5e74]:
+              - listitem [ref=f5e75]:
+                - link "Membership Types" [ref=f5e76]:
+                  - /url: index.php?uniqcode=MEM&menu_no_top=eim
+              - listitem [ref=f5e78]:
+                - link "Memberships" [ref=f5e79]:
+                  - /url: index.php?uniqcode=MME&menu_no_top=eim
+          - listitem [ref=f5e81]:
+            - link "Nationality & Race" [ref=f5e82]:
+              - /url: "#"
+            - list [ref=f5e84]:
+              - listitem [ref=f5e85]:
+                - link "Nationality" [ref=f5e86]:
+                  - /url: index.php?uniqcode=NAT&menu_no_top=eim
+              - listitem [ref=f5e88]:
+                - link "Ethnic Races" [ref=f5e89]:
+                  - /url: index.php?uniqcode=ETH&menu_no_top=eim
+          - listitem [ref=f5e91]:
+            - link "Users" [ref=f5e92]:
+              - /url: "#"
+            - list [ref=f5e94]:
+              - listitem [ref=f5e95]:
+                - link "HR Admin Users" [ref=f5e96]:
+                  - /url: index.php?uniqcode=USR&menu_no_top=eim&isAdmin=Yes
+              - listitem [ref=f5e98]:
+                - link "ESS Users" [ref=f5e99]:
+                  - /url: index.php?uniqcode=USR&menu_no_top=eim&isAdmin=No
+              - listitem [ref=f5e101]:
+                - link "Admin User Groups" [ref=f5e102]:
+                  - /url: index.php?uniqcode=USG&menu_no_top=eim
+          - listitem [ref=f5e104]:
+            - link "Email Notifications" [ref=f5e105]:
+              - /url: "#"
+            - list [ref=f5e107]:
+              - listitem [ref=f5e108]:
+                - link "Configuration" [ref=f5e109]:
+                  - /url: index.php?uniqcode=EMX&menu_no_top=eim
+              - listitem [ref=f5e111]:
+                - link "Subscribe" [ref=f5e112]:
+                  - /url: index.php?uniqcode=ENS&menu_no_top=eim
+          - listitem [ref=f5e114]:
+            - link "Project Info" [ref=f5e115]:
+              - /url: "#"
+            - list [ref=f5e117]:
+              - listitem [ref=f5e118]:
+                - link "Customers" [ref=f5e119]:
+                  - /url: index.php?uniqcode=CUS&menu_no_top=eim
+              - listitem [ref=f5e121]:
+                - link "Projects" [ref=f5e122]:
+                  - /url: index.php?uniqcode=PRJ&menu_no_top=eim
+              - listitem [ref=f5e124]:
+                - link "Project Activities" [ref=f5e125]:
+                  - /url: index.php?uniqcode=PAC&menu_no_top=eim
+          - listitem [ref=f5e127]:
+            - link "Data Import/Export" [ref=f5e128]:
+              - /url: "#"
+            - list [ref=f5e130]:
+              - listitem [ref=f5e131]:
+                - link "Define Custom Export" [ref=f5e132]:
+                  - /url: index.php?uniqcode=CEX&menu_no_top=eim
+              - listitem [ref=f5e134]:
+                - link "Export" [ref=f5e135]:
+                  - /url: index.php?uniqcode=CSE&menu_no_top=eim
+              - listitem [ref=f5e137]:
+                - link "Define Custom Import" [ref=f5e138]:
+                  - /url: index.php?uniqcode=CIM&menu_no_top=eim
+              - listitem [ref=f5e140]:
+                - link "Import" [ref=f5e141]:
+                  - /url: index.php?uniqcode=IMP&menu_no_top=eim
+          - listitem [ref=f5e143]:
+            - link "Custom Fields" [ref=f5e144]:
+              - /url: index.php?uniqcode=CTM&menu_no_top=eim
+      - listitem [ref=f5e146] [cursor=pointer]:
+        - link "PIM" [ref=f5e147]:
+          - /url: ./index.php?menu_no_top=hr
+        - list [ref=f5e149]:
+          - listitem [ref=f5e150]:
+            - link "Employee List" [ref=f5e151]:
+              - /url: ./lib/controllers/CentralController.php?reqcode=EMP&VIEW=MAIN&sortField=0&sortOrder0=ASC
+          - listitem [ref=f5e153]:
+            - link "Add Employee" [ref=f5e154]:
+              - /url: ./lib/controllers/CentralController.php?reqcode=EMP&capturemode=addmode
+      - listitem [ref=f5e156] [cursor=pointer]:
+        - link "Leave" [ref=f5e157]:
+          - /url: ./index.php?menu_no_top=leave
+        - list [ref=f5e159]:
+          - listitem [ref=f5e160]:
+            - link "Leave Summary" [ref=f5e161]:
+              - /url: "#"
+            - list [ref=f5e163]:
+              - listitem [ref=f5e164]:
+                - link "Employee Leave Summary" [ref=f5e165]:
+                  - /url: lib/controllers/CentralController.php?leavecode=Leave&action=Leave_Select_Employee_Leave_Summary
+          - listitem [ref=f5e167]:
+            - link "Define Days Off" [ref=f5e168]:
+              - /url: "#"
+            - list [ref=f5e170]:
+              - listitem [ref=f5e171]:
+                - link "Days Off" [ref=f5e172]:
+                  - /url: lib/controllers/CentralController.php?leavecode=Leave&action=Holiday_Weekend_List
+              - listitem [ref=f5e174]:
+                - link "Specific Holidays" [ref=f5e175]:
+                  - /url: lib/controllers/CentralController.php?leavecode=Leave&action=Holiday_Specific_List
+          - listitem [ref=f5e177]:
+            - link "Define Leave Types" [ref=f5e178]:
+              - /url: lib/controllers/CentralController.php?leavecode=Leave&action=Leave_Type_Summary
+          - listitem [ref=f5e180]:
+            - link "Assign Leave" [ref=f5e181]:
+              - /url: lib/controllers/CentralController.php?leavecode=Leave&action=Leave_Apply_Admin_view
+          - listitem [ref=f5e183]:
+            - link "Leave List" [ref=f5e184]:
+              - /url: lib/controllers/CentralController.php?leavecode=Leave&action=Leave_FetchLeaveAdmin&NewQuery=1
+      - listitem [ref=f5e186] [cursor=pointer]:
+        - link "Time" [ref=f5e187]:
+          - /url: ./index.php?menu_no_top=time
+        - list [ref=f5e189]:
+          - listitem [ref=f5e190]:
+            - link "Timesheets" [ref=f5e191]:
+              - /url: lib/controllers/CentralController.php?timecode=Time&action=View_Select_Employee
+            - list [ref=f5e193]:
+              - listitem [ref=f5e194]:
+                - link "Print Timesheets" [ref=f5e195]:
+                  - /url: lib/controllers/CentralController.php?timecode=Time&action=Select_Timesheets_View
+              - listitem [ref=f5e197]:
+                - link "Employee timesheets" [ref=f5e198]:
+                  - /url: lib/controllers/CentralController.php?timecode=Time&action=View_Select_Employee
+          - listitem [ref=f5e200]:
+            - link "Attendance" [ref=f5e201]:
+              - /url: lib/controllers/CentralController.php?timecode=Time&action=Show_Employee_Report
+            - list [ref=f5e203]:
+              - listitem [ref=f5e204]:
+                - link "Employee Reports" [ref=f5e205]:
+                  - /url: lib/controllers/CentralController.php?timecode=Time&action=Show_Employee_Report
+              - listitem [ref=f5e207]:
+                - link "Configuration" [ref=f5e208]:
+                  - /url: lib/controllers/CentralController.php?timecode=Time&action=Show_Attendance_Config
+          - listitem [ref=f5e210]:
+            - link "Employee Reports" [ref=f5e211]:
+              - /url: lib/controllers/CentralController.php?timecode=Time&action=Employee_Report_Define
+          - listitem [ref=f5e213]:
+            - link "Project Reports" [ref=f5e214]:
+              - /url: lib/controllers/CentralController.php?timecode=Time&action=Project_Report_Define
+          - listitem [ref=f5e216]:
+            - link "Work shifts" [ref=f5e217]:
+              - /url: lib/controllers/CentralController.php?timecode=Time&action=View_Work_Shifts
+      - listitem [ref=f5e219] [cursor=pointer]:
+        - link "Benefits" [ref=f5e220]:
+          - /url: ./index.php?menu_no_top=benefits
+        - list [ref=f5e222]:
+          - listitem [ref=f5e223]:
+            - link "Health savings plan" [ref=f5e224]:
+              - /url: lib/controllers/CentralController.php?benefitcode=Benefits&action=Hsp_Summary&year=2026
+            - list [ref=f5e226]:
+              - listitem [ref=f5e227]:
+                - link "Define HSP" [ref=f5e228]:
+                  - /url: lib/controllers/CentralController.php?benefitcode=Benefits&action=Define_Health_Savings_Plans
+              - listitem [ref=f5e230]:
+                - link "Employee HSP Summary" [ref=f5e231]:
+                  - /url: lib/controllers/CentralController.php?benefitcode=Benefits&action=Hsp_Summary&year=2026
+              - listitem [ref=f5e233]:
+                - link "HSP Payments Due" [ref=f5e234]:
+                  - /url: lib/controllers/CentralController.php?benefitcode=Benefits&action=List_Hsp_Due
+              - listitem [ref=f5e236]:
+                - link "HSP Expenditures" [ref=f5e237]:
+                  - /url: lib/controllers/CentralController.php?benefitcode=Benefits&action=Hsp_Expenditures_Select_Year_And_Employee
+              - listitem [ref=f5e239]:
+                - link "HSP Used" [ref=f5e240]:
+                  - /url: lib/controllers/CentralController.php?benefitcode=Benefits&action=Hsp_Used_Select_Year&year=2026
+          - listitem [ref=f5e242]:
+            - link "Payroll schedule" [ref=f5e243]:
+              - /url: lib/controllers/CentralController.php?benefitcode=Benefits&action=Benefits_Schedule_Select_Year
+            - list [ref=f5e245]:
+              - listitem [ref=f5e246]:
+                - link "View Payroll Schedule" [ref=f5e247]:
+                  - /url: lib/controllers/CentralController.php?benefitcode=Benefits&action=Benefits_Schedule_Select_Year
+              - listitem [ref=f5e249]:
+                - link "Add Pay Period" [ref=f5e250]:
+                  - /url: lib/controllers/CentralController.php?benefitcode=Benefits&action=View_Add_Pay_Period
+      - listitem [ref=f5e252] [cursor=pointer]:
+        - link "Recruitment" [ref=f5e253]:
+          - /url: ./index.php?menu_no_top=recruit
+        - list [ref=f5e255]:
+          - listitem [ref=f5e256]:
+            - link "Job Vacancies" [ref=f5e257]:
+              - /url: lib/controllers/CentralController.php?recruitcode=Vacancy&action=List
+          - listitem [ref=f5e259]:
+            - link "Applicants" [ref=f5e260]:
+              - /url: lib/controllers/CentralController.php?recruitcode=Application&action=List
+      - listitem [ref=f5e262] [cursor=pointer]:
+        - link "Performance" [ref=f5e263]:
+          - /url: index.php?uniqcode=KPI&menu_no_top=eim&uri=./symfony/web/index.php/performance/viewReview/mode/new
+        - list [ref=f5e265]:
+          - listitem [ref=f5e266]:
+            - link "KPI List" [ref=f5e267]:
+              - /url: index.php?uniqcode=KPI&menu_no_top=performance&uri=./symfony/web/index.php/performance/listDefineKpi
+          - listitem [ref=f5e269]:
+            - link "Add KPI" [ref=f5e270]:
+              - /url: index.php?uniqcode=KPI&menu_no_top=performance&uri=./symfony/web/index.php/performance/saveKpi
+          - listitem [ref=f5e272]:
+            - link "Copy KPI" [ref=f5e273]:
+              - /url: index.php?uniqcode=KPI&menu_no_top=performance&uri=./symfony/web/index.php/performance/copyKpi
+          - listitem [ref=f5e275]:
+            - link "Add Review" [ref=f5e276]:
+              - /url: index.php?uniqcode=KPI&menu_no_top=performance&uri=./symfony/web/index.php/performance/saveReview
+          - listitem [ref=f5e278]:
+            - link "Reviews" [ref=f5e279]:
+              - /url: index.php?uniqcode=KPI&menu_no_top=performance&uri=./symfony/web/index.php/performance/viewReview/mode/new
+      - listitem [ref=f5e281] [cursor=pointer]:
+        - link "Reports" [ref=f5e282]:
+          - /url: ./index.php?menu_no_top=rep
+        - list [ref=f5e284]:
+          - listitem [ref=f5e285]:
+            - link "View Reports" [ref=f5e286]:
+              - /url: index.php?repcode=EMPVIEW&menu_no_top=rep
+          - listitem [ref=f5e288]:
+            - link "Define Reports" [ref=f5e289]:
+              - /url: index.php?repcode=EMPDEF&menu_no_top=rep
+      - listitem [ref=f5e291] [cursor=pointer]:
+        - link "Bug Tracker" [ref=f5e292]:
+          - /url: ./index.php?menu_no_top=bug
+      - listitem [ref=f5e294] [cursor=pointer]:
+        - link "Help" [ref=f5e295]:
+          - /url: "#"
+        - list [ref=f5e297]:
+          - listitem [ref=f5e298]:
+            - link "Help Contents" [ref=f5e299]:
+              - /url: help.php
+          - listitem [ref=f5e301]:
+            - link "Support" [ref=f5e302]:
+              - /url: http://www.orangehrm.com/subscribe-support.shtml
+          - listitem [ref=f5e304]:
+            - link "Forum" [ref=f5e305]:
+              - /url: http://www.orangehrm.com/forum/
+          - listitem [ref=f5e307]:
+            - link "Blog" [ref=f5e308]:
+              - /url: http://www.orangehrm.com/blog/
+  - iframe [active] [ref=f5e311]:
+    - generic [ref=f6e8]:
+      - heading "Employee Information" [level=2] [ref=f6e10]
+      - generic [ref=f6e11]:
+        - generic [ref=f6e12]: "Search By:"
+        - combobox "Search By:" [ref=f6e13]:
+          - option "-Select-" [selected]
+          - option "Emp. ID"
+          - option "Emp. First Name"
+          - option "Emp. Last Name"
+          - option "Emp. Middle Name"
+          - option "Job Title"
+          - option "Employment status"
+          - option "Sub-Division"
+          - option "Supervisor"
+        - generic [ref=f6e14]: "Search For:"
+        - textbox "Search For:" [ref=f6e15]
+        - button "Search" [active] [ref=f6e16]
+        - button "Reset" [ref=f6e17]
+      - generic [ref=f6e18]:
+        - generic [ref=f6e19]:
+          - button "Add" [ref=f6e20]
+          - button "Delete" [ref=f6e21]
+        - generic [ref=f6e22]:
+          - text: First Previous 1
+          - link "2" [ref=f6e23] [cursor=pointer]:
+            - /url: javascript:chgPage(2);
+          - link "3" [ref=f6e24] [cursor=pointer]:
+            - /url: javascript:chgPage(3);
+          - link "4" [ref=f6e25] [cursor=pointer]:
+            - /url: javascript:chgPage(4);
+          - link "5" [ref=f6e26] [cursor=pointer]:
+            - /url: javascript:chgPage(5);
+          - link "6" [ref=f6e27] [cursor=pointer]:
+            - /url: javascript:chgPage(6);
+          - link "Next" [ref=f6e28] [cursor=pointer]:
+            - /url: javascript:nextPage();
+          - link "Last" [ref=f6e29] [cursor=pointer]:
+            - /url: javascript:chgPage(169);
+      - table [ref=f6e30]:
+        - rowgroup [ref=f6e31]:
+          - row [ref=f6e32]:
+            - cell [ref=f6e33]:
+              - checkbox [ref=f6e34]
+            - cell [ref=f6e35]:
+              - link "Employee Id" [ref=f6e36] [cursor=pointer]:
+                - /url: "#"
+            - cell [ref=f6e37]:
+              - link "Employee Name" [ref=f6e38] [cursor=pointer]:
+                - /url: "#"
+            - cell [ref=f6e39]:
+              - link "Job Title" [ref=f6e40] [cursor=pointer]:
+                - /url: "#"
+            - cell [ref=f6e41]:
+              - link "Employment status" [ref=f6e42] [cursor=pointer]:
+                - /url: "#"
+            - cell [ref=f6e43]:
+              - link "Sub-Division" [ref=f6e44] [cursor=pointer]:
+                - /url: "#"
+            - cell [ref=f6e45]:
+              - link "Supervisor" [ref=f6e46] [cursor=pointer]:
+                - /url: "#"
+        - rowgroup [ref=f6e47]:
+          - row [ref=f6e48]:
+            - cell [ref=f6e49]:
+              - checkbox [ref=f6e50]
+            - cell "13684" [ref=f6e51]
+            - cell [ref=f6e52]:
+              - link "suresh Ameerpet" [ref=f6e53] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13684&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e54]
+            - cell "-" [ref=f6e55]
+            - cell "-" [ref=f6e56]
+            - cell "-" [ref=f6e57]
+          - row [ref=f6e58]:
+            - cell [ref=f6e59]:
+              - checkbox [ref=f6e60]
+            - cell "13685" [ref=f6e61]
+            - cell [ref=f6e62]:
+              - link "Kiran Gadag" [ref=f6e63] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13685&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e64]
+            - cell "-" [ref=f6e65]
+            - cell "-" [ref=f6e66]
+            - cell "-" [ref=f6e67]
+          - row [ref=f6e68]:
+            - cell [ref=f6e69]:
+              - checkbox [ref=f6e70]
+            - cell "13692" [ref=f6e71]
+            - cell [ref=f6e72]:
+              - link "Kiran Gadag" [ref=f6e73] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13692&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e74]
+            - cell "-" [ref=f6e75]
+            - cell "-" [ref=f6e76]
+            - cell "-" [ref=f6e77]
+          - row [ref=f6e78]:
+            - cell [ref=f6e79]:
+              - checkbox [ref=f6e80]
+            - cell "13693" [ref=f6e81]
+            - cell [ref=f6e82]:
+              - link "Kiran Gadag" [ref=f6e83] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13693&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e84]
+            - cell "-" [ref=f6e85]
+            - cell "-" [ref=f6e86]
+            - cell "-" [ref=f6e87]
+          - row [ref=f6e88]:
+            - cell [ref=f6e89]:
+              - checkbox [ref=f6e90]
+            - cell "13694" [ref=f6e91]
+            - cell [ref=f6e92]:
+              - link "Kiran Gadag" [ref=f6e93] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13694&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e94]
+            - cell "-" [ref=f6e95]
+            - cell "-" [ref=f6e96]
+            - cell "-" [ref=f6e97]
+          - row [ref=f6e98]:
+            - cell [ref=f6e99]:
+              - checkbox [ref=f6e100]
+            - cell "13695" [ref=f6e101]
+            - cell [ref=f6e102]:
+              - link "Kiran Gadag" [ref=f6e103] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13695&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e104]
+            - cell "-" [ref=f6e105]
+            - cell "-" [ref=f6e106]
+            - cell "-" [ref=f6e107]
+          - row [ref=f6e108]:
+            - cell [ref=f6e109]:
+              - checkbox [ref=f6e110]
+            - cell "13696" [ref=f6e111]
+            - cell [ref=f6e112]:
+              - link "Kiran Gadag" [ref=f6e113] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13696&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e114]
+            - cell "-" [ref=f6e115]
+            - cell "-" [ref=f6e116]
+            - cell "-" [ref=f6e117]
+          - row [ref=f6e118]:
+            - cell [ref=f6e119]:
+              - checkbox [ref=f6e120]
+            - cell "13697" [ref=f6e121]
+            - cell [ref=f6e122]:
+              - link "Kiran Gadag" [ref=f6e123] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13697&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e124]
+            - cell "-" [ref=f6e125]
+            - cell "-" [ref=f6e126]
+            - cell "-" [ref=f6e127]
+          - row [ref=f6e128]:
+            - cell [ref=f6e129]:
+              - checkbox [ref=f6e130]
+            - cell "13698" [ref=f6e131]
+            - cell [ref=f6e132]:
+              - link "Kiran Gadag" [ref=f6e133] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13698&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e134]
+            - cell "-" [ref=f6e135]
+            - cell "-" [ref=f6e136]
+            - cell "-" [ref=f6e137]
+          - row [ref=f6e138]:
+            - cell [ref=f6e139]:
+              - checkbox [ref=f6e140]
+            - cell "13699" [ref=f6e141]
+            - cell [ref=f6e142]:
+              - link "Kiran Gadag" [ref=f6e143] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13699&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e144]
+            - cell "-" [ref=f6e145]
+            - cell "-" [ref=f6e146]
+            - cell "-" [ref=f6e147]
+          - row [ref=f6e148]:
+            - cell [ref=f6e149]:
+              - checkbox [ref=f6e150]
+            - cell "13700" [ref=f6e151]
+            - cell [ref=f6e152]:
+              - link "Kiran Gadag" [ref=f6e153] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13700&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e154]
+            - cell "-" [ref=f6e155]
+            - cell "-" [ref=f6e156]
+            - cell "-" [ref=f6e157]
+          - row [ref=f6e158]:
+            - cell [ref=f6e159]:
+              - checkbox [ref=f6e160]
+            - cell "13701" [ref=f6e161]
+            - cell [ref=f6e162]:
+              - link "Kiran Gadag" [ref=f6e163] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13701&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e164]
+            - cell "-" [ref=f6e165]
+            - cell "-" [ref=f6e166]
+            - cell "-" [ref=f6e167]
+          - row [ref=f6e168]:
+            - cell [ref=f6e169]:
+              - checkbox [ref=f6e170]
+            - cell "13702" [ref=f6e171]
+            - cell [ref=f6e172]:
+              - link "Kiran Gadag" [ref=f6e173] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13702&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e174]
+            - cell "-" [ref=f6e175]
+            - cell "-" [ref=f6e176]
+            - cell "-" [ref=f6e177]
+          - row [ref=f6e178]:
+            - cell [ref=f6e179]:
+              - checkbox [ref=f6e180]
+            - cell "13703" [ref=f6e181]
+            - cell [ref=f6e182]:
+              - link "Suresh Hyderabad" [ref=f6e183] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13703&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e184]
+            - cell "-" [ref=f6e185]
+            - cell "-" [ref=f6e186]
+            - cell "-" [ref=f6e187]
+          - row [ref=f6e188]:
+            - cell [ref=f6e189]:
+              - checkbox [ref=f6e190]
+            - cell "13704" [ref=f6e191]
+            - cell [ref=f6e192]:
+              - link "Suresh Hyderabad" [ref=f6e193] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13704&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e194]
+            - cell "-" [ref=f6e195]
+            - cell "-" [ref=f6e196]
+            - cell "-" [ref=f6e197]
+          - row [ref=f6e198]:
+            - cell [ref=f6e199]:
+              - checkbox [ref=f6e200]
+            - cell "13705" [ref=f6e201]
+            - cell [ref=f6e202]:
+              - link "hyderabad SureshIT" [ref=f6e203] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13705&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e204]
+            - cell "-" [ref=f6e205]
+            - cell "-" [ref=f6e206]
+            - cell "-" [ref=f6e207]
+          - row [ref=f6e208]:
+            - cell [ref=f6e209]:
+              - checkbox [ref=f6e210]
+            - cell "13706" [ref=f6e211]
+            - cell [ref=f6e212]:
+              - link "hyderabad SureshIT" [ref=f6e213] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13706&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e214]
+            - cell "-" [ref=f6e215]
+            - cell "-" [ref=f6e216]
+            - cell "-" [ref=f6e217]
+          - row [ref=f6e218]:
+            - cell [ref=f6e219]:
+              - checkbox [ref=f6e220]
+            - cell "13707" [ref=f6e221]
+            - cell [ref=f6e222]:
+              - link "satya pachipala" [ref=f6e223] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13707&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e224]
+            - cell "-" [ref=f6e225]
+            - cell "-" [ref=f6e226]
+            - cell "-" [ref=f6e227]
+          - row [ref=f6e228]:
+            - cell [ref=f6e229]:
+              - checkbox [ref=f6e230]
+            - cell "13708" [ref=f6e231]
+            - cell [ref=f6e232]:
+              - link "satya pachipala" [ref=f6e233] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13708&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e234]
+            - cell "-" [ref=f6e235]
+            - cell "-" [ref=f6e236]
+            - cell "-" [ref=f6e237]
+          - row [ref=f6e238]:
+            - cell [ref=f6e239]:
+              - checkbox [ref=f6e240]
+            - cell "13709" [ref=f6e241]
+            - cell [ref=f6e242]:
+              - link "Ganesh kumar" [ref=f6e243] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13709&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e244]
+            - cell "-" [ref=f6e245]
+            - cell "-" [ref=f6e246]
+            - cell "-" [ref=f6e247]
+          - row [ref=f6e248]:
+            - cell [ref=f6e249]:
+              - checkbox [ref=f6e250]
+            - cell "13710" [ref=f6e251]
+            - cell [ref=f6e252]:
+              - link "Ganesh kumar" [ref=f6e253] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13710&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e254]
+            - cell "-" [ref=f6e255]
+            - cell "-" [ref=f6e256]
+            - cell "-" [ref=f6e257]
+          - row [ref=f6e258]:
+            - cell [ref=f6e259]:
+              - checkbox [ref=f6e260]
+            - cell "13711" [ref=f6e261]
+            - cell [ref=f6e262]:
+              - link "reddy reddy" [ref=f6e263] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13711&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e264]
+            - cell "-" [ref=f6e265]
+            - cell "-" [ref=f6e266]
+            - cell "-" [ref=f6e267]
+          - row [ref=f6e268]:
+            - cell [ref=f6e269]:
+              - checkbox [ref=f6e270]
+            - cell "13712" [ref=f6e271]
+            - cell [ref=f6e272]:
+              - link "Suresh Hyderbad" [ref=f6e273] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13712&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e274]
+            - cell "-" [ref=f6e275]
+            - cell "-" [ref=f6e276]
+            - cell "-" [ref=f6e277]
+          - row [ref=f6e278]:
+            - cell [ref=f6e279]:
+              - checkbox [ref=f6e280]
+            - cell "13713" [ref=f6e281]
+            - cell [ref=f6e282]:
+              - link "Suresh Hyderbad" [ref=f6e283] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13713&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e284]
+            - cell "-" [ref=f6e285]
+            - cell "-" [ref=f6e286]
+            - cell "-" [ref=f6e287]
+          - row [ref=f6e288]:
+            - cell [ref=f6e289]:
+              - checkbox [ref=f6e290]
+            - cell "13714" [ref=f6e291]
+            - cell [ref=f6e292]:
+              - link "Suresh Hyderbad" [ref=f6e293] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13714&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e294]
+            - cell "-" [ref=f6e295]
+            - cell "-" [ref=f6e296]
+            - cell "-" [ref=f6e297]
+          - row [ref=f6e298]:
+            - cell [ref=f6e299]:
+              - checkbox [ref=f6e300]
+            - cell "13715" [ref=f6e301]
+            - cell [ref=f6e302]:
+              - link "Manoranjan QA" [ref=f6e303] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13715&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e304]
+            - cell "-" [ref=f6e305]
+            - cell "-" [ref=f6e306]
+            - cell "-" [ref=f6e307]
+          - row [ref=f6e308]:
+            - cell [ref=f6e309]:
+              - checkbox [ref=f6e310]
+            - cell "13716" [ref=f6e311]
+            - cell [ref=f6e312]:
+              - link "Suresh Ameerpet" [ref=f6e313] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13716&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e314]
+            - cell "-" [ref=f6e315]
+            - cell "-" [ref=f6e316]
+            - cell "-" [ref=f6e317]
+          - row [ref=f6e318]:
+            - cell [ref=f6e319]:
+              - checkbox [ref=f6e320]
+            - cell "13717" [ref=f6e321]
+            - cell [ref=f6e322]:
+              - link "Suresh Ameerpet" [ref=f6e323] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13717&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e324]
+            - cell "-" [ref=f6e325]
+            - cell "-" [ref=f6e326]
+            - cell "-" [ref=f6e327]
+          - row [ref=f6e328]:
+            - cell [ref=f6e329]:
+              - checkbox [ref=f6e330]
+            - cell "13718" [ref=f6e331]
+            - cell [ref=f6e332]:
+              - link "hyderabad SureshIT" [ref=f6e333] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13718&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e334]
+            - cell "-" [ref=f6e335]
+            - cell "-" [ref=f6e336]
+            - cell "-" [ref=f6e337]
+          - row [ref=f6e338]:
+            - cell [ref=f6e339]:
+              - checkbox [ref=f6e340]
+            - cell "13719" [ref=f6e341]
+            - cell [ref=f6e342]:
+              - link "hyderabad SureshIT" [ref=f6e343] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13719&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e344]
+            - cell "-" [ref=f6e345]
+            - cell "-" [ref=f6e346]
+            - cell "-" [ref=f6e347]
+          - row [ref=f6e348]:
+            - cell [ref=f6e349]:
+              - checkbox [ref=f6e350]
+            - cell "13720" [ref=f6e351]
+            - cell [ref=f6e352]:
+              - link "hyderabad SureshIT" [ref=f6e353] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13720&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e354]
+            - cell "-" [ref=f6e355]
+            - cell "-" [ref=f6e356]
+            - cell "-" [ref=f6e357]
+          - row [ref=f6e358]:
+            - cell [ref=f6e359]:
+              - checkbox [ref=f6e360]
+            - cell "13722" [ref=f6e361]
+            - cell [ref=f6e362]:
+              - link "jayanth GK" [ref=f6e363] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13722&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e364]
+            - cell "-" [ref=f6e365]
+            - cell "-" [ref=f6e366]
+            - cell "-" [ref=f6e367]
+          - row [ref=f6e368]:
+            - cell [ref=f6e369]:
+              - checkbox [ref=f6e370]
+            - cell "13723" [ref=f6e371]
+            - cell [ref=f6e372]:
+              - link "jayanth GK" [ref=f6e373] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13723&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e374]
+            - cell "-" [ref=f6e375]
+            - cell "-" [ref=f6e376]
+            - cell "-" [ref=f6e377]
+          - row [ref=f6e378]:
+            - cell [ref=f6e379]:
+              - checkbox [ref=f6e380]
+            - cell "13724" [ref=f6e381]
+            - cell [ref=f6e382]:
+              - link "jayanth GK" [ref=f6e383] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13724&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e384]
+            - cell "-" [ref=f6e385]
+            - cell "-" [ref=f6e386]
+            - cell "-" [ref=f6e387]
+          - row [ref=f6e388]:
+            - cell [ref=f6e389]:
+              - checkbox [ref=f6e390]
+            - cell "13725" [ref=f6e391]
+            - cell [ref=f6e392]:
+              - link "EmpPachimalafirstnameee EmpAnushalastnameee" [ref=f6e393] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13725&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e394]
+            - cell "-" [ref=f6e395]
+            - cell "-" [ref=f6e396]
+            - cell "-" [ref=f6e397]
+          - row [ref=f6e398]:
+            - cell [ref=f6e399]:
+              - checkbox [ref=f6e400]
+            - cell "13726" [ref=f6e401]
+            - cell [ref=f6e402]:
+              - link "EmpPachimalafirstnameee EmpAnushalastnameee" [ref=f6e403] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13726&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e404]
+            - cell "-" [ref=f6e405]
+            - cell "-" [ref=f6e406]
+            - cell "-" [ref=f6e407]
+          - row [ref=f6e408]:
+            - cell [ref=f6e409]:
+              - checkbox [ref=f6e410]
+            - cell "13727" [ref=f6e411]
+            - cell [ref=f6e412]:
+              - link "EmpPachimalafirstnameee EmpAnushalastnameee" [ref=f6e413] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13727&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e414]
+            - cell "-" [ref=f6e415]
+            - cell "-" [ref=f6e416]
+            - cell "-" [ref=f6e417]
+          - row [ref=f6e418]:
+            - cell [ref=f6e419]:
+              - checkbox [ref=f6e420]
+            - cell "13728" [ref=f6e421]
+            - cell [ref=f6e422]:
+              - link "EmpPachimalafirstnameee EmpAnushalastnameee" [ref=f6e423] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13728&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e424]
+            - cell "-" [ref=f6e425]
+            - cell "-" [ref=f6e426]
+            - cell "-" [ref=f6e427]
+          - row [ref=f6e428]:
+            - cell [ref=f6e429]:
+              - checkbox [ref=f6e430]
+            - cell "13729" [ref=f6e431]
+            - cell [ref=f6e432]:
+              - link "EmpPachimalafirstnameee EmpAnushalastnameee" [ref=f6e433] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13729&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e434]
+            - cell "-" [ref=f6e435]
+            - cell "-" [ref=f6e436]
+            - cell "-" [ref=f6e437]
+          - row [ref=f6e438]:
+            - cell [ref=f6e439]:
+              - checkbox [ref=f6e440]
+            - cell "13730" [ref=f6e441]
+            - cell [ref=f6e442]:
+              - link "EmpPachimalafirstnameee EmpAnushalastnameee" [ref=f6e443] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13730&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e444]
+            - cell "-" [ref=f6e445]
+            - cell "-" [ref=f6e446]
+            - cell "-" [ref=f6e447]
+          - row [ref=f6e448]:
+            - cell [ref=f6e449]:
+              - checkbox [ref=f6e450]
+            - cell "13731" [ref=f6e451]
+            - cell [ref=f6e452]:
+              - link "EmpPachimalafirstnameee EmpAnushalastnameee" [ref=f6e453] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13731&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e454]
+            - cell "-" [ref=f6e455]
+            - cell "-" [ref=f6e456]
+            - cell "-" [ref=f6e457]
+          - row [ref=f6e458]:
+            - cell [ref=f6e459]:
+              - checkbox [ref=f6e460]
+            - cell "13732" [ref=f6e461]
+            - cell [ref=f6e462]:
+              - link "EmpPachimalafirstnameee EmpAnushalastnameee" [ref=f6e463] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13732&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e464]
+            - cell "-" [ref=f6e465]
+            - cell "-" [ref=f6e466]
+            - cell "-" [ref=f6e467]
+          - row [ref=f6e468]:
+            - cell [ref=f6e469]:
+              - checkbox [ref=f6e470]
+            - cell "13733" [ref=f6e471]
+            - cell [ref=f6e472]:
+              - link "EmpPachimalafirstnameee EmpAnushalastnameee" [ref=f6e473] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13733&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e474]
+            - cell "-" [ref=f6e475]
+            - cell "-" [ref=f6e476]
+            - cell "-" [ref=f6e477]
+          - row [ref=f6e478]:
+            - cell [ref=f6e479]:
+              - checkbox [ref=f6e480]
+            - cell "13734" [ref=f6e481]
+            - cell [ref=f6e482]:
+              - link "EmpPachimalafirstnameee EmpAnushalastnameee" [ref=f6e483] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13734&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e484]
+            - cell "-" [ref=f6e485]
+            - cell "-" [ref=f6e486]
+            - cell "-" [ref=f6e487]
+          - row [ref=f6e488]:
+            - cell [ref=f6e489]:
+              - checkbox [ref=f6e490]
+            - cell "13735" [ref=f6e491]
+            - cell [ref=f6e492]:
+              - link "Veera king" [ref=f6e493] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13735&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e494]
+            - cell "-" [ref=f6e495]
+            - cell "-" [ref=f6e496]
+            - cell "-" [ref=f6e497]
+          - row [ref=f6e498]:
+            - cell [ref=f6e499]:
+              - checkbox [ref=f6e500]
+            - cell "13736" [ref=f6e501]
+            - cell [ref=f6e502]:
+              - link "Veera king" [ref=f6e503] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13736&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e504]
+            - cell "-" [ref=f6e505]
+            - cell "-" [ref=f6e506]
+            - cell "-" [ref=f6e507]
+          - row [ref=f6e508]:
+            - cell [ref=f6e509]:
+              - checkbox [ref=f6e510]
+            - cell "13737" [ref=f6e511]
+            - cell [ref=f6e512]:
+              - link "Veera king" [ref=f6e513] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13737&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e514]
+            - cell "-" [ref=f6e515]
+            - cell "-" [ref=f6e516]
+            - cell "-" [ref=f6e517]
+          - row [ref=f6e518]:
+            - cell [ref=f6e519]:
+              - checkbox [ref=f6e520]
+            - cell "13738" [ref=f6e521]
+            - cell [ref=f6e522]:
+              - link "Veera king" [ref=f6e523] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13738&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e524]
+            - cell "-" [ref=f6e525]
+            - cell "-" [ref=f6e526]
+            - cell "-" [ref=f6e527]
+          - row [ref=f6e528]:
+            - cell [ref=f6e529]:
+              - checkbox [ref=f6e530]
+            - cell "13739" [ref=f6e531]
+            - cell [ref=f6e532]:
+              - link "Kiran Gadag" [ref=f6e533] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13739&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e534]
+            - cell "-" [ref=f6e535]
+            - cell "-" [ref=f6e536]
+            - cell "-" [ref=f6e537]
+          - row [ref=f6e538]:
+            - cell [ref=f6e539]:
+              - checkbox [ref=f6e540]
+            - cell "13740" [ref=f6e541]
+            - cell [ref=f6e542]:
+              - link "Kiran Gadag" [ref=f6e543] [cursor=pointer]:
+                - /url: ./CentralController.php?menu_no_top=hr&id=13740&capturemode=updatemode&reqcode=EMP&currentPage=1
+            - cell "-" [ref=f6e544]
+            - cell "-" [ref=f6e545]
+            - cell "-" [ref=f6e546]
+            - cell "-" [ref=f6e547]
+  - link "SureshIT" [ref=f5e313] [cursor=pointer]:
+    - /url: "#"
+```
+
+# Test source
+
+```ts
+  1  | //To provide all re-usuable functions/methods related to Whole Application
+  2  | import { global } from './global';
+  3  | export class general extends global {
+  4  |     async openApplication() {
+  5  |         await this.page.goto(this.url);
+  6  |         console.log("Application is opened successfully");
+  7  |     }
+  8  |     async login() {
+  9  |         await this.page.locator(this.textbox_login_name).fill(this.username);
+  10 |         await this.page.locator(this.textbox_password).fill(this.password);
+  11 |         await this.page.locator(this.button_login).click();
+  12 |         console.log("Login is done successfully");
+  13 |     }
+  14 |     async logout() {
+  15 |         await this.page.locator(this.link_logout).click();
+  16 |         console.log("Logout is done successfully");
+  17 |     }
+  18 |     async addnewemployee() {
+  19 |         await this.page.frameLocator(this.frame_empinfo).locator(this.button_addemp).click();
+  20 |         await this.page.frameLocator(this.frame_empinfo).locator(this.textbox_empfirstname).fill(this.empfirstname);
+  21 |         await this.page.frameLocator(this.frame_empinfo).locator(this.textbox_emplastname).fill(this.emplastname);
+  22 |         await this.page.frameLocator(this.frame_empinfo).locator(this.upload_photo).setInputFiles(this.empphoto_path);
+  23 |         await this.page.frameLocator(this.frame_empinfo).locator(this.button_saveemp).click();
+  24 |         console.log("New Employee is added successfully");
+  25 |     }
+  26 |     async waitstmnt() {
+  27 |         await this.page.waitForTimeout(3000)
+  28 |     }
+  29 |     async editemployee() {
+  30 |         await this.page.frameLocator(this.frame_empinfo).locator(this.button_editemp).click();
+  31 |         await this.page.frameLocator(this.frame_empinfo).locator(this.textbox_nickname).fill(this.empnickname);
+  32 |         await this.page.frameLocator(this.frame_empinfo).locator(this.button_save).click();
+  33 |         console.log("Employee is edited successfully");
+  34 |     }
+  35 |     async searchemployee() {
+  36 |         await this.page.locator(this.link_emplyeelist).click();
+  37 |         await this.page.frameLocator(this.frame_empinfo).locator(this.searchbyempoption).selectOption({ label: this.empsearchoption });
+  38 |         await this.page.frameLocator(this.frame_empinfo).locator(this.searchbox).fill(this.empsearchname);
+  39 |         await this.page.frameLocator(this.frame_empinfo).locator(this.searchbutton).click();
+> 40 |         await this.page.frameLocator(this.frame_empinfo).locator(this.selectsearchresult).check();
+     |                                                                                           ^ Error: locator.check: Error: strict mode violation: locator('//input[@name=\'chkLocID[]\']') resolved to 50 elements:
+  41 |         console.log("Employee is searched successfully");
+  42 |     }
+  43 |     async deleteemployee() {
+  44 |         //await this.page.locator(this.link_emplyeelist).click();
+  45 |         //await this.page.frameLocator(this.frame_empinfo).locator(this.last_navigation).click();
+  46 |         //await this.page.frameLocator(this.frame_empinfo).locator(this.name_selection).check();
+  47 |         await this.page.frameLocator(this.frame_empinfo).locator(this.button_delete).click();
+  48 |         console.log("Employee is deleted successfully");
+  49 |     }
+  50 |     async uploademployee_photo() {
+  51 |         await this.page.frameLocator(this.frame_empinfo).locator(this.upload_photo).setInputFiles('C:\\Users\\eyunn\\OneDrive\\Pictures\\26.05.2023_12.11.08_REC.jpg');
+  52 |         console.log("Employee photo is uploaded successfully");
+  53 |     }
+  54 | }
+```

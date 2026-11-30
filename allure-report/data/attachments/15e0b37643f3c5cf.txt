@@ -1,0 +1,8 @@
+Application is opened successfully
+Login is done successfully
+New Employee is added successfully
+Employee is edited successfully
+Employee photo is uploaded successfully
+Employee is searched successfully
+Employee is deleted successfully
+Logout is done successfully
